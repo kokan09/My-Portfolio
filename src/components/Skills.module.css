@@ -1,0 +1,74 @@
+.skills { background: var(--bg); position: relative; }
+
+.skillsLayout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+.skillCards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.skillCard {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 18px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.skillCard:hover { border-color: var(--card-color, rgba(108,99,255,0.4)); }
+
+.skillCardHeader { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+
+.skillCardIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.skillCard h3 { font-size: 0.95rem; font-weight: 600; color: #e2e8f0; margin: 0; }
+
+.skillTags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.skillTag {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #94a3b8;
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.skillCard:hover .skillTag { border-color: var(--card-color, rgba(108,99,255,0.3)); color: #e2e8f0; }
+
+.skillBars {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.barsTitle { font-size: 1.1rem; font-weight: 700; color: #e2e8f0; margin-bottom: 2rem; }
+
+.skillBarItem { margin-bottom: 1.5rem; }
+.skillBarItem:last-child { margin-bottom: 0; }
+
+.skillBarHeader { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; color: #94a3b8; font-weight: 500; }
+
+.skillPercent { color: #a78bfa; font-weight: 600; }
+
+.skillBarTrack { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+
+.skillBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #6c63ff, #00d4ff);
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(108,99,255,0.4);
+}
+
+@media (max-width: 992px) { .skillsLayout { grid-template-columns: 1fr; } }
+@media (max-width: 576px) { .skillCards { grid-template-columns: 1fr; } }

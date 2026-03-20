@@ -1,0 +1,89 @@
+.projects { background: var(--surface); position: relative; }
+
+.projectsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+
+.projectCard {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.projectCard:hover { border-color: var(--project-color, rgba(108,99,255,0.4)); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+
+.projectImage { height: 200px; overflow: hidden; position: relative; }
+
+.projectImage img { transition: transform 0.5s ease; }
+.projectCard:hover .projectImage img { transform: scale(1.08); }
+
+.projectOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(5,8,22,0.9));
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.projectCard:hover .projectOverlay { opacity: 1; }
+
+.projectIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  backdrop-filter: blur(10px);
+}
+
+.projectBody { padding: 1.5rem; }
+.projectBody h3 { font-size: 1.15rem; font-weight: 700; color: #e2e8f0; margin-bottom: 0.75rem; }
+.projectBody p { color: #64748b; font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.25rem; }
+
+.projectTags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+.projectTag { border: 1px solid; border-radius: 50px; padding: 0.2rem 0.7rem; font-size: 0.75rem; font-weight: 600; background: transparent; }
+
+.projectLinks { display: flex; gap: 1rem; }
+
+.projLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.2s;
+  padding: 0.4rem 0;
+}
+
+.projLink:hover { color: #e2e8f0; }
+.projLinkLive:hover { color: #e2e8f0 !important; }
+
+.cardGlow {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 60px;
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(30px);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.projectCard:hover .cardGlow { opacity: 0.15; }
+
+.projectsCta { text-align: center; margin-top: 3rem; }
+
+@media (max-width: 576px) { .projectsGrid { grid-template-columns: 1fr; } }
